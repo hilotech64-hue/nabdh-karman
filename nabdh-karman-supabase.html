@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نبض كارمان - متبرعو حي كارمان</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Tajawal',sans-serif;background:#f8fafc;min-height:100vh;color:#1e293b;line-height:1.6}
+.header{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%);color:white;padding:3rem 1rem;text-align:center;position:relative;overflow:hidden}
+.header h1{font-size:2.5rem;font-weight:900;margin-bottom:.5rem}
+.header h1 span{color:#c41e3a}
+.header p{opacity:.9;font-size:1.1rem}
+.header-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.1);padding:.5rem 1rem;border-radius:50px;margin-bottom:1rem;border:1px solid rgba(255,255,255,.2);font-size:.9rem}
+.header-badge i{color:#d4af37}
+.container{max-width:1200px;margin:0 auto;padding:2rem 1rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem}
+.stat-card{background:white;padding:1.5rem;border-radius:16px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.stat-card i{font-size:1.5rem;color:#c41e3a;margin-bottom:.5rem}
+.stat-num{font-size:1.75rem;font-weight:900}
+.stat-label{color:#64748b;font-size:.9rem}
+.controls{background:white;padding:1.5rem;border-radius:16px;margin-bottom:2rem;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.controls-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:1rem}
+.controls h2{font-size:1.25rem;font-weight:800}
+.btn-primary{background:linear-gradient(135deg,#c41e3a,#9b1b30);color:white;border:none;padding:.75rem 1.5rem;border-radius:12px;font-family:'Tajawal';font-weight:700;cursor:pointer;transition:all .3s;display:inline-flex;align-items:center;gap:.5rem}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(196,30,58,.3)}
+.search-row{display:grid;grid-template-columns:1fr 1fr auto;gap:.75rem;align-items:end}
+.search-row input,.search-row select{padding:.75rem 1rem;border:2px solid #e2e8f0;border-radius:10px;font-family:'Tajawal';font-size:1rem}
+.search-row input:focus,.search-row select:focus{outline:none;border-color:#c41e3a}
+.btn-filter{background:#0f172a;color:white;border:none;padding:.75rem 1.5rem;border-radius:10px;font-family:'Tajawal';font-weight:700;cursor:pointer}
+.blood-chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem;padding-top:1rem;border-top:1px solid #f1f5f9}
+.blood-chip{padding:.5rem 1rem;border:2px solid #e2e8f0;border-radius:8px;background:white;font-family:'Tajawal';font-weight:700;cursor:pointer;transition:all .3s}
+.blood-chip:hover{border-color:#c41e3a;color:#c41e3a}
+.blood-chip.active{background:#c41e3a;color:white;border-color:#c41e3a}
+.donors-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem}
+.donor-card{background:white;border-radius:16px;padding:1.5rem;box-shadow:0 1px 3px rgba(0,0,0,.1);transition:all .3s;border-right:4px solid #c41e3a}
+.donor-card:hover{transform:translateY(-4px);box-shadow:0 10px 15px rgba(0,0,0,.1)}
+.donor-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem}
+.donor-name{font-size:1.25rem;font-weight:800}
+.blood-type{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#c41e3a,#9b1b30);color:white;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1rem}
+.donor-info{display:flex;flex-direction:column;gap:.75rem;margin-bottom:1rem}
+.info-row{display:flex;align-items:center;gap:.75rem;color:#475569}
+.info-row i{color:#c41e3a;width:20px}
+.info-row a{color:#1e3a8a;text-decoration:none;font-weight:600}
+.card-actions{display:flex;gap:.5rem}
+.btn-call{flex:1;background:#059669;color:white;border:none;padding:.75rem;border-radius:10px;font-family:'Tajawal';font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:.5rem}
+.btn-wa{width:44px;height:44px;border-radius:10px;background:#25d366;color:white;border:none;display:flex;align-items:center;justify-content:center;font-size:1.1rem;cursor:pointer;text-decoration:none}
+.btn-del{background:#fee2e2;color:#c41e3a;border:none;padding:.75rem;border-radius:10px;font-family:'Tajawal';font-weight:700;cursor:pointer}
+.empty{text-align:center;padding:4rem;background:white;border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.empty i{font-size:3rem;color:#cbd5e1;margin-bottom:1rem}
+.empty h3{font-size:1.5rem;margin-bottom:.5rem}
+.empty p{color:#64748b;margin-bottom:1rem}
+.loading{text-align:center;padding:3rem;color:#64748b}
+.loading i{font-size:2rem;color:#c41e3a;animation:spin 1s linear infinite}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:1000;padding:1rem}
+.modal.active{display:flex}
+.modal-box{background:white;border-radius:20px;width:100%;max-width:500px;max-height:90vh;overflow-y:auto}
+.modal-header{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:white;padding:1.5rem;display:flex;justify-content:space-between;align-items:center}
+.modal-header h2{font-size:1.25rem;font-weight:800}
+.modal-close{background:rgba(255,255,255,.2);border:none;color:white;width:36px;height:36px;border-radius:10px;cursor:pointer;font-size:1.2rem}
+.modal-body{padding:1.5rem}
+.form-group{margin-bottom:1rem}
+.form-group label{display:block;margin-bottom:.25rem;font-weight:700;font-size:.9rem}
+.form-group input,.form-group select{width:100%;padding:.75rem 1rem;border:2px solid #e2e8f0;border-radius:10px;font-family:'Tajawal';font-size:1rem}
+.form-group input:focus,.form-group select:focus{outline:none;border-color:#c41e3a}
+.blood-select{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:.5rem}
+.blood-opt{padding:.75rem;border:2px solid #e2e8f0;border-radius:10px;text-align:center;cursor:pointer;font-weight:800;transition:all .3s}
+.blood-opt:hover{border-color:#c41e3a}
+.blood-opt.sel{background:#c41e3a;color:white;border-color:#c41e3a}
+.modal-footer{padding:0 1.5rem 1.5rem;display:flex;gap:.75rem}
+.btn-save{flex:1;background:linear-gradient(135deg,#c41e3a,#9b1b30);color:white;border:none;padding:1rem;border-radius:12px;font-family:'Tajawal';font-weight:800;cursor:pointer}
+.btn-can{flex:1;background:#f1f5f9;color:#475569;border:none;padding:1rem;border-radius:12px;font-family:'Tajawal';font-weight:700;cursor:pointer}
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(100px);background:#0f172a;color:white;padding:1rem 2rem;border-radius:12px;font-weight:700;opacity:0;transition:all .4s;z-index:2000}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.toast.ok{background:#059669}
+.toast.bad{background:#c41e3a}
+.footer{background:#0f172a;color:white;padding:2rem;text-align:center;margin-top:3rem}
+.footer h3{color:#fde8ec;margin-bottom:.5rem}
+.footer p{opacity:.8;font-size:.9rem}
+@media(max-width:768px){.stats{grid-template-columns:repeat(2,1fr)}.search-row{grid-template-columns:1fr}.donors-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="header">
+<div class="header-badge"><i class="fas fa-location-dot"></i> حي كارمان - ولاية تيارت - الجزائر</div>
+<h1>نبض <span>كارمان</span></h1>
+<p>شبكة متبرعي الدم لأبناء الحي وولاية تيارت</p>
+</header>
+
+<div class="container">
+
+<div class="stats">
+<div class="stat-card"><i class="fas fa-users"></i><div class="stat-num" id="stTotal">0</div><div class="stat-label">متبرع</div></div>
+<div class="stat-card"><i class="fas fa-droplet"></i><div class="stat-num" id="stToday">0</div><div class="stat-label">متاح</div></div>
+<div class="stat-card"><i class="fas fa-heart-pulse"></i><div class="stat-num" id="stLives">0</div><div class="stat-label">حياة أنقذناها</div></div>
+<div class="stat-card"><i class="fas fa-award"></i><div class="stat-num">100%</div><div class="stat-label">تبرع طوعي</div></div>
+</div>
+
+<div class="controls">
+<div class="controls-top">
+<h2><i class="fas fa-list-ul" style="color:#c41e3a"></i> قائمة المتبرعين</h2>
+<button class="btn-primary" onclick="openModal()"><i class="fas fa-plus"></i> سجل كمتبرع</button>
+</div>
+<div class="search-row">
+<input type="text" id="searchIn" placeholder="ابحث بالاسم..." oninput="render()">
+<select id="stateIn" onchange="render()">
+<option value="all">جميع الولايات</option>
+<option value="تيارت" selected>تيارت</option>
+<option value="الجزائر">الجزائر العاصمة</option>
+<option value="وهران">وهران</option>
+<option value="قسنطينة">قسنطينة</option>
+<option value="عنابة">عنابة</option>
+<option value="سطيف">سطيف</option>
+<option value="باتنة">باتنة</option>
+<option value="البليدة">البليدة</option>
+<option value="سعيدة">سعيدة</option>
+<option value="مستغانم">مستغانم</option>
+<option value="معسكر">معسكر</option>
+<option value="تلمسان">تلمسان</option>
+<option value="المدية">المدية</option>
+<option value="بجاية">بجاية</option>
+<option value="سكيكدة">سكيكدة</option>
+<option value="جيجل">جيجل</option>
+<option value="الطارف">الطارف</option>
+<option value="أدرار">أدرار</option>
+<option value="الشلف">الشلف</option>
+<option value="الأغواط">الأغواط</option>
+<option value="أم البواقي">أم البواقي</option>
+<option value="بسكرة">بسكرة</option>
+<option value="بشار">بشار</option>
+<option value="البويرة">البويرة</option>
+<option value="تندوف">تندوف</option>
+<option value="تيسمسيلت">تيسمسيلت</option>
+<option value="الوادي">الوادي</option>
+<option value="خنشلة">خنشلة</option>
+<option value="سوق أهراس">سوق أهراس</option>
+<option value="تيبازة">تيبازة</option>
+<option value="ميلة">ميلة</option>
+<option value="عين الدفلى">عين الدفلى</option>
+<option value="النعامة">النعامة</option>
+<option value="أولاد جلال">أولاد جلال</option>
+<option value="البيض">البيض</option>
+<option value="إليزي">إليزي</option>
+<option value="غرداية">غرداية</option>
+<option value="غليزان">غليزان</option>
+<option value="تيميمون">تيميمون</option>
+<option value="برج باجي مختار">برج باجي مختار</option>
+<option value="بني عباس">بني عباس</option>
+<option value="عين صالح">عين صالح</option>
+<option value="عين قزام">عين قزام</option>
+<option value="توقرت">توقرت</option>
+<option value="جانت">جانت</option>
+<option value="المغير">المغير</option>
+<option value="المنيعة">المنيعة</option>
+</select>
+<button class="btn-filter" onclick="render()"><i class="fas fa-filter"></i> تصفية</button>
+</div>
+<div class="blood-chips">
+<button class="blood-chip active" data-b="all" onclick="setBlood(this)">الكل</button>
+<button class="blood-chip" data-b="A+" onclick="setBlood(this)">A+</button>
+<button class="blood-chip" data-b="A-" onclick="setBlood(this)">A-</button>
+<button class="blood-chip" data-b="B+" onclick="setBlood(this)">B+</button>
+<button class="blood-chip" data-b="B-" onclick="setBlood(this)">B-</button>
+<button class="blood-chip" data-b="O+" onclick="setBlood(this)">O+</button>
+<button class="blood-chip" data-b="O-" onclick="setBlood(this)">O-</button>
+<button class="blood-chip" data-b="AB+" onclick="setBlood(this)">AB+</button>
+<button class="blood-chip" data-b="AB-" onclick="setBlood(this)">AB-</button>
+</div>
+</div>
+
+<div id="loadingBox" class="loading"><i class="fas fa-spinner"></i><p>جاري تحميل البيانات...</p></div>
+<div id="donorsList" class="donors-grid" style="display:none"></div>
+<div id="emptyBox" class="empty" style="display:none">
+<i class="fas fa-hand-holding-medical"></i>
+<h3>لا يوجد متبرعين</h3>
+<p>كن أول متبرع وسجل بياناتك الآن</p>
+<button class="btn-primary" onclick="openModal()">سجل كمتبرع</button>
+</div>
+
+</div>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+<div class="modal-box">
+<div class="modal-header">
+<h2><i class="fas fa-user-plus"></i> تسجيل كمتبرع</h2>
+<button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+</div>
+<div class="modal-body">
+<div class="form-group">
+<label>الاسم الكامل *</label>
+<input type="text" id="fName" placeholder="أدخل اسمك الكامل">
+</div>
+<div class="form-group">
+<label>الولاية *</label>
+<select id="fState">
+<option value="">اختر</option>
+<option value="تيارت" selected>تيارت</option>
+<option value="الجزائر">الجزائر العاصمة</option>
+<option value="وهران">وهران</option>
+<option value="قسنطينة">قسنطينة</option>
+<option value="عنابة">عنابة</option>
+<option value="سطيف">سطيف</option>
+<option value="باتنة">باتنة</option>
+<option value="البليدة">البليدة</option>
+<option value="سعيدة">سعيدة</option>
+<option value="مستغانم">مستغانم</option>
+<option value="معسكر">معسكر</option>
+<option value="تلمسان">تلمسان</option>
+<option value="المدية">المدية</option>
+<option value="بجاية">بجاية</option>
+<option value="سكيكدة">سكيكدة</option>
+<option value="جيجل">جيجل</option>
+<option value="الطارف">الطارف</option>
+<option value="أدرار">أدرار</option>
+<option value="الشلف">الشلف</option>
+<option value="الأغواط">الأغواط</option>
+<option value="أم البواقي">أم البواقي</option>
+<option value="بسكرة">بسكرة</option>
+<option value="بشار">بشار</option>
+<option value="البويرة">البويرة</option>
+<option value="تندوف">تندوف</option>
+<option value="تيسمسيلت">تيسمسيلت</option>
+<option value="الوادي">الوادي</option>
+<option value="خنشلة">خنشلة</option>
+<option value="سوق أهراس">سوق أهراس</option>
+<option value="تيبازة">تيبازة</option>
+<option value="ميلة">ميلة</option>
+<option value="عين الدفلى">عين الدفلى</option>
+<option value="النعامة">النعامة</option>
+<option value="أولاد جلال">أولاد جلال</option>
+<option value="البيض">البيض</option>
+<option value="إليزي">إليزي</option>
+<option value="غرداية">غرداية</option>
+<option value="غليزان">غليزان</option>
+<option value="تيميمون">تيميمون</option>
+<option value="برج باجي مختار">برج باجي مختار</option>
+<option value="بني عباس">بني عباس</option>
+<option value="عين صالح">عين صالح</option>
+<option value="عين قزام">عين قزام</option>
+<option value="توقرت">توقرت</option>
+<option value="جانت">جانت</option>
+<option value="المغير">المغير</option>
+<option value="المنيعة">المنيعة</option>
+</select>
+</div>
+<div class="form-group">
+<label>الحي / المنطقة *</label>
+<input type="text" id="fHood" placeholder="مثال: حي كارمان" value="كارمان">
+</div>
+<div class="form-group">
+<label>رقم الهاتف *</label>
+<input type="tel" id="fPhone" placeholder="05XX XX XX XX">
+</div>
+<div class="form-group">
+<label>العنوان التفصيلي *</label>
+<input type="text" id="fAddr" placeholder="الشارع - رقم المنزل">
+</div>
+<div class="form-group">
+<label>فصيلة الدم *</label>
+<div class="blood-select">
+<div class="blood-opt" data-v="A+" onclick="pickBlood(this)">A+</div>
+<div class="blood-opt" data-v="A-" onclick="pickBlood(this)">A-</div>
+<div class="blood-opt" data-v="B+" onclick="pickBlood(this)">B+</div>
+<div class="blood-opt" data-v="B-" onclick="pickBlood(this)">B-</div>
+<div class="blood-opt" data-v="O+" onclick="pickBlood(this)">O+</div>
+<div class="blood-opt" data-v="O-" onclick="pickBlood(this)">O-</div>
+<div class="blood-opt" data-v="AB+" onclick="pickBlood(this)">AB+</div>
+<div class="blood-opt" data-v="AB-" onclick="pickBlood(this)">AB-</div>
+</div>
+<input type="hidden" id="fBlood">
+</div>
+</div>
+<div class="modal-footer">
+<button class="btn-can" onclick="closeModal()">إلغاء</button>
+<button class="btn-save" onclick="saveDonor()">حفظ</button>
+</div>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer class="footer">
+<h3>نبض كارمان ❤</h3>
+<p>مبادرة إنسانية من أبناء حي كارمان - ولاية تيارت</p>
+<p style="font-size:.8rem;opacity:.6;margin-top:.5rem">البيانات تُخزن في قاعدة بيانات آمنة - متاحة للجميع</p>
+</footer>
+
+<script>
+// Supabase config
+const SUPABASE_URL='https://rwemxneeilytzaevckgu.supabase.co';
+const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ3ZW14bmVlaWx5dHphZXZja2d1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAwNjY2OTYsImV4cCI6MjA5NTY0MjY5Nn0.7FrO5ePJl7S8jFo_7MXh54e1XFsGjdNU3afbsj4DtwI';
+
+let donors=[];
+let bloodFilter='all';
+
+async function api(method,path,body){
+const opts={method,headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'}};
+if(body)opts.body=JSON.stringify(body);
+const res=await fetch(SUPABASE_URL+'/rest/v1/'+path,opts);
+if(!res.ok){const err=await res.text();throw new Error(err);}
+return res.json();
+}
+
+async function loadDonors(){
+try{
+document.getElementById('loadingBox').style.display='block';
+document.getElementById('donorsList').style.display='none';
+donors=await api('GET','donors?select=*&order=created_at.desc');
+render();
+}catch(err){showT('خطأ في تحميل البيانات: '+err.message,'bad');}
+}
+
+function render(){
+const search=document.getElementById('searchIn').value.toLowerCase();
+const state=document.getElementById('stateIn').value;
+const list=document.getElementById('donorsList');
+const empty=document.getElementById('emptyBox');
+const loading=document.getElementById('loadingBox');
+
+loading.style.display='none';
+
+let filtered=donors.filter(d=>{
+const mSearch=!search||d.name.toLowerCase().includes(search)||d.phone.includes(search)||d.address.toLowerCase().includes(search);
+const mState=state==='all'||d.state===state;
+const mBlood=bloodFilter==='all'||d.blood_type===bloodFilter;
+return mSearch&&mState&&mBlood;
+});
+
+document.getElementById('stTotal').textContent=donors.length;
+document.getElementById('stToday').textContent=donors.length;
+document.getElementById('stLives').textContent=donors.length*3;
+
+if(filtered.length===0){list.innerHTML='';list.style.display='none';empty.style.display='block';return;}
+empty.style.display='none';list.style.display='grid';
+
+list.innerHTML=filtered.map(d=>`
+<div class="donor-card">
+<div class="donor-header">
+<div class="donor-name">${esc(d.name)}</div>
+<div class="blood-type">${d.blood_type}</div>
+</div>
+<div class="donor-info">
+<div class="info-row"><i class="fas fa-map-pin"></i><span>${esc(d.neighborhood)} - ${esc(d.state)}</span></div>
+<div class="info-row"><i class="fas fa-phone"></i><a href="tel:+213${d.phone.replace(/^0/,'')}">${fmtPhone(d.phone)}</a></div>
+<div class="info-row"><i class="fas fa-location-dot"></i><span>${esc(d.address)}</span></div>
+<div class="info-row"><i class="fas fa-clock"></i><span>${fmtDate(d.created_at)}</span></div>
+</div>
+<div class="card-actions">
+<a href="tel:+213${d.phone.replace(/^0/,'')}" class="btn-call"><i class="fas fa-phone"></i> اتصال</a>
+<a href="https://wa.me/213${d.phone.replace(/^0/,'')}" target="_blank" class="btn-wa"><i class="fab fa-whatsapp"></i></a>
+</div>
+</div>
+`).join('');
+}
+
+function setBlood(btn){
+document.querySelectorAll('.blood-chip').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+bloodFilter=btn.dataset.b;
+render();
+}
+
+function pickBlood(el){
+document.querySelectorAll('.blood-opt').forEach(o=>o.classList.remove('sel'));
+el.classList.add('sel');
+document.getElementById('fBlood').value=el.dataset.v;
+}
+
+function openModal(){document.getElementById('modal').classList.add('active');document.getElementById('fName').focus();}
+function closeModal(){document.getElementById('modal').classList.remove('active');document.getElementById('fName').value='';document.getElementById('fPhone').value='';document.getElementById('fAddr').value='';document.getElementById('fBlood').value='';document.querySelectorAll('.blood-opt').forEach(o=>o.classList.remove('sel'));}
+
+async function saveDonor(){
+const name=document.getElementById('fName').value.trim();
+const state=document.getElementById('fState').value;
+const hood=document.getElementById('fHood').value.trim();
+const phone=document.getElementById('fPhone').value.trim();
+const address=document.getElementById('fAddr').value.trim();
+const blood=document.getElementById('fBlood').value;
+
+if(!name||!state||!hood||!phone||!address||!blood){showT('املأ جميع الحقول','bad');return;}
+
+const clean=phone.replace(/\D/g,'');
+if(!/^(0[5-7][0-9]{8})$/.test(clean)){showT('رقم هاتف جزائري غير صحيح','bad');return;}
+
+try{
+await api('POST','donors',{name,state,neighborhood:hood,phone:clean,address,blood_type:blood});
+closeModal();
+showT('تم التسجيل بنجاح!','ok');
+await loadDonors();
+}catch(err){showT('خطأ: '+err.message,'bad');}
+}
+
+function showT(msg,type){
+const t=document.getElementById('toast');
+t.textContent=msg;
+t.className='toast '+type;
+setTimeout(()=>t.classList.add('show'),10);
+setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+function esc(t){const d=document.createElement('div');d.textContent=t;return d.innerHTML;}
+function fmtPhone(p){if(p.length===10)return p.slice(0,4)+' '+p.slice(4,6)+' '+p.slice(6,8)+' '+p.slice(8,10);return p;}
+function fmtDate(d){const n=new Date(),o=new Date(d),diff=Math.floor((n-o)/1000);if(diff<60)return'الآن';if(diff<3600)return'منذ '+Math.floor(diff/60)+' دقيقة';if(diff<86400)return'منذ '+Math.floor(diff/3600)+' ساعة';if(diff<604800)return'منذ '+Math.floor(diff/86400)+' يوم';return o.toLocaleDateString('ar-DZ');}
+
+loadDonors();
+</script>
+
+</body>
+</html>
